@@ -41,6 +41,9 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
 input[type=text],input[type=tel],input[type=date],input[type=number],input:not([type]),select,textarea{width:100%;min-height:44px;border:1px solid #CBCBC4;border-radius:10px;background:#fff;padding:8px 10px;font-size:16px;font-weight:400;color:var(--ink)}
 textarea{min-height:70px;resize:vertical}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+label.f{min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
 .switch{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;min-height:44px;cursor:pointer}
 .switch input{width:22px;height:22px;accent-color:var(--blue)}
@@ -369,7 +372,7 @@ function newQuote(){Q={id:null,nummer:null,datum:today(),klant:{naam:'',tel:'',a
 function calc(q){
  var mat=0,arb=0,ink=0,vrij=0;
  q.regels.forEach(function(r){var t=num(r.aantal)*num(r.prijs);if(r.type==='arbeid')arb+=t;else if(r.type==='vrij')vrij+=t;else mat+=t;ink+=num(r.aantal)*num(r.inkoop);});
- var z=S.settings.zones[q.zone];var voor=z?num(z.bedrag):0;
+ var z=S.settings.zones[q.zone];var voor=z&&q.regels.length?num(z.bedrag):0;
  var spoed=q.spoed?arb*num(S.settings.spoed)/100:0;
  var excl=mat+arb+vrij+spoed+voor;var btw=excl*num(S.settings.btw)/100;
  var winst=excl-ink;
