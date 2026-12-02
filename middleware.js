@@ -1,7 +1,7 @@
 // Afscherming van de interne prijsopgave-tool met een wachtwoord (HTTP Basic Auth).
 // Het wachtwoord staat niet in de code: zet in Vercel onder Settings > Environment Variables
 // de variabele PRIJSOPGAVE_WACHTWOORD en deploy opnieuw. Zonder die variabele blijft de tool dicht.
-export const config = { matcher: ['/prijsopgave', '/prijsopgave/:path*'] };
+export const config = { matcher: ['/prijsopgave', '/prijsopgave/:path*', '/api/:path*'] };
 
 export default function middleware(request) {
   const wachtwoord = process.env.PRIJSOPGAVE_WACHTWOORD;
